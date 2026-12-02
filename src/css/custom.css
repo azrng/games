@@ -280,6 +280,12 @@ body {
 .game-card[data-slug="idiom-guess"] .game-card-banner { background: linear-gradient(135deg, #ffe4e6, #fecdd3); }
 .game-card[data-slug="idiom-guess"] .game-card-tag { background: #ffe4e6; color: #881337; }
 
+.game-card[data-slug="flappy-bird"] .game-card-banner { background: linear-gradient(135deg, #cffafe, #67e8f9); }
+.game-card[data-slug="flappy-bird"] .game-card-tag { background: #cffafe; color: #155e75; }
+
+.game-card[data-slug="plane-battle"] .game-card-banner { background: linear-gradient(135deg, #e0f2fe, #7dd3fc); }
+.game-card[data-slug="plane-battle"] .game-card-tag { background: #e0f2fe; color: #0c4a6e; }
+
 /* ===== 响应式 ===== */
 
 @media (max-width: 640px) {

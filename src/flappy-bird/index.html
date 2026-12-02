@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>像素鸟 - 游戏平台</title>
+    <link rel="stylesheet" href="style.css?v=20261014-1">
+</head>
+<body>
+    <main id="gamecontainer" aria-label="像素鸟">
+        <div id="gamescreen">
+            <div id="sky" class="animated">
+                <div id="flyarea">
+                    <div id="ceiling" class="animated"></div>
+                    <!-- 飞行与管道区域容器 -->
+                    <div id="player" class="bird animated"></div>
+
+                    <div id="bigscore"></div>
+
+                    <div id="splash"></div>
+
+                    <div id="scoreboard">
+                        <div id="medal"></div>
+                        <div id="currentscore"></div>
+                        <div id="highscore"></div>
+                        <div id="replay"><img src="assets/replay.png" alt="重新开始"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="land" class="animated"><div id="debug"></div></div>
+        </div>
+        <footer id="footer">
+            <!-- 依据上游 MIT 协议保留原作者署名 -->
+            <a href="https://www.dotgears.com/">original game/concept/art by dong nguyen</a>
+            <a href="https://nebezb.com/">recreated by nebez briefkani</a>
+            <a href="https://github.com/nebez/floppybird/">upstream: nebez/floppybird</a>
+        </footer>
+    </main>
+
+    <script src="script.js?v=20261014-1"></script>
+    <script src="../js/game-back.js"></script>
+</body>
+</html>

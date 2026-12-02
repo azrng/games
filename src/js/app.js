@@ -145,6 +145,8 @@
         "nonogram":        { icon: "🖼️", tag: "益智" },
         "sokoban":         { icon: "📦", tag: "益智" },
         "idiom-guess":     { icon: "🀄", tag: "学习" },
+        "flappy-bird":     { icon: "🐦", tag: "休闲" },
+        "plane-battle":    { icon: "✈️", tag: "射击" },
     };
 
     function getGamePath(game) {

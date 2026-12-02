@@ -1,0 +1,97 @@
+/* 飞机大战样式：星空射击场景，霓虹描边画布 + 悬浮信息栏 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* dvh 跟随移动端地址栏收展，避免底部 UI 被裁 */
+    height: 100dvh;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    user-select: none;
+}
+
+.game-shell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* 首次玩法提示条（game-tip.js 注入 main 首位）默认为流内元素，会在本页横向 flex 布局里
+   与画布抢宽度、把画布挤偏裁切；覆盖为顶部居中浮层，不影响画布布局 */
+main .game-first-tip {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: min(92vw, 620px);
+    z-index: 20;
+}
+
+.game-wrapper {
+    position: relative;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3), 0 0 60px rgba(0, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    background: #0a0a2e;
+    /* 画布等比缩放：宽不超过视口宽，高按 2:3 比例不超过视口高（预留 24px 给霓虹描边外发光），
+       修复固定 480×720 在矮窗口（笔记本/非全屏）和窄屏手机上被裁切的问题 */
+    width: min(100vw, calc((100dvh - 24px) * 2 / 3));
+    height: auto;
+    /* 触屏拖动控制飞机时不触发页面滚动；坐标换算脚本已按显示尺寸等比映射 */
+    touch-action: none;
+}
+
+.info-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    pointer-events: none;
+    z-index: 5;
+    color: #00ffff;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+.best-pill {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 6;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(0, 255, 255, 0.12);
+    border: 1px solid rgba(0, 255, 255, 0.45);
+    color: #7df9ff;
+    font-size: 12px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+/* 窄视口下画布左缘贴近页面左侧，给固定定位的「返回」按钮让位，避免盖住 💎 分数 */
+@media (max-width: 560px) {
+    .info-bar {
+        padding-left: 64px;
+    }
+}

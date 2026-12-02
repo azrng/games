@@ -326,6 +326,26 @@
             desc: "森林冰火人四神庙复刻：火男水女双人协作闯关 158 关，钻石收集与进度存档。",
             readme: null,
             meta: { age: "all", device: "desktop" }
+        },
+        {
+            slug: "flappy-bird",
+            title: "像素鸟",
+            path: "src/flappy-bird/index.html",
+            mobilePath: "src/flappy-bird/index.html",
+            icon: "src/img/game.svg",
+            desc: "点击扇翅穿越管道缺口，碰地或撞管即失败，冲击最高分与奖牌。",
+            readme: null,
+            meta: { age: "all", device: "all" }
+        },
+        {
+            slug: "plane-battle",
+            title: "飞机大战",
+            path: "src/plane-battle/index.html",
+            mobilePath: "src/plane-battle/index.html",
+            icon: "src/img/game.svg",
+            desc: "纵版射击：四类敌机与等级成长，收集回血/清屏/护盾道具冲击最高分。",
+            readme: null,
+            meta: { age: "all", device: "all" }
         }
     ];
 

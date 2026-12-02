@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>飞机大战 - 游戏平台</title>
+    <link rel="stylesheet" href="style.css?v=20261014-1">
+</head>
+<body>
+    <main class="game-shell" aria-label="飞机大战">
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div class="info-bar">
+                <span>💎 <span id="score">0</span></span>
+                <span>❤️ <span id="lives">3</span></span>
+                <span>🎯 Lv.<span id="level">1</span></span>
+            </div>
+            <div class="best-pill" aria-label="历史最高分">
+                <span id="best-pill-text">最佳 0</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js?v=20261014-1"></script>
+    <script src="../js/game-back.js"></script>
+    <script src="../js/game-tip.js"
+            data-slug="plane-battle"
+            data-text="WASD 或方向键移动，空格 / J / F 发射子弹；小心红色快速机、厚血坦克机与紫色射击机，收集 ❤️ 回血、💥 清屏、🛡️ 护盾。"></script>
+</body>
+</html>

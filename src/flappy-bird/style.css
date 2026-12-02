@@ -1,0 +1,294 @@
+/* 像素鸟样式：移植自 MIT 协议开源项目 nebez/floppybird，保留原视觉与动画节奏 */
+
+@keyframes animLand {
+   0% { background-position: 0px 0px; }
+   100% { background-position: -335px 0px; }
+}
+
+@keyframes animSky {
+   0% { background-position: 0px 100%; }
+   100% { background-position: -275px 100%; }
+}
+
+@keyframes animBird {
+   from { background-position: 0px 0px; }
+   to { background-position: 0px -96px; }
+}
+
+@keyframes animPipe {
+   0% { left: 900px; }
+   100% { left: -100px; }
+}
+
+@keyframes animCeiling {
+   0% { background-position: 0px 0px; }
+   100% { background-position: -63px 0px; }
+}
+
+*,
+*:before,
+*:after {
+   box-sizing: border-box;
+   /* 禁止选中文本，避免操作时出现蓝色选区 */
+   -webkit-touch-callout: none;
+   -webkit-user-select: none;
+   user-select: none;
+}
+
+html,
+body {
+   height: 100%;
+   overflow: hidden;
+   font-family: monospace;
+   font-size: 12px;
+   color: #fff;
+   background: #4ec0ca;
+}
+
+#gamecontainer {
+   position: relative;
+   width: 100%;
+   height: 100%;
+   min-height: 525px;
+   /* 宽屏下收窄为居中游戏列：管道生成点 900px 落在列外，避免在屏幕中间突然出现 */
+   max-width: 480px;
+   margin: 0 auto;
+   overflow: hidden;
+   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 0 48px rgba(0, 0, 0, 0.22);
+}
+
+#gamescreen {
+   position: absolute;
+   width: 100%;
+   height: 100%;
+}
+
+#sky {
+   position: absolute;
+   top: 0;
+   width: 100%;
+   height: 80%;
+   background-image: url('assets/sky.png');
+   background-repeat: repeat-x;
+   background-position: 0px 100%;
+   background-color: #4ec0ca;
+
+   animation: animSky 7s linear infinite;
+}
+
+#flyarea {
+   position: absolute;
+   bottom: 0;
+   height: 420px;
+   width: 100%;
+   /* 触屏拖动控制小鸟时不触发页面滚动 */
+   touch-action: none;
+}
+
+#ceiling {
+   position: absolute;
+   top: -16px;
+   height: 16px;
+   width: 100%;
+   background-image: url('assets/ceiling.png');
+   background-repeat: repeat-x;
+
+   animation: animCeiling 481ms linear infinite;
+}
+
+#land {
+   position: absolute;
+   bottom: 0;
+   width: 100%;
+   height: 20%;
+   background-image: url('assets/land.png');
+   background-repeat: repeat-x;
+   background-position: 0px 0px;
+   background-color: #ded895;
+
+   animation: animLand 2516ms linear infinite;
+}
+
+#bigscore {
+   position: absolute;
+   top: 20px;
+   /* 大分数在游戏列内水平居中 */
+   left: 50%;
+   transform: translateX(-50%);
+   z-index: 100;
+}
+
+#bigscore img {
+   display: inline-block;
+   padding: 1px;
+}
+
+#splash {
+   position: absolute;
+   opacity: 0;
+   top: 75px;
+   /* 开始画面居中；不用 transform，脚本只动画 opacity */
+   left: 50%;
+   margin-left: -94px;
+   width: 188px;
+   height: 170px;
+   background-image: url('assets/splash.png');
+   background-repeat: no-repeat;
+}
+
+#scoreboard {
+   position: absolute;
+   display: none;
+   opacity: 0;
+   top: 64px;
+   /* 结算面板居中；脚本会覆写 transform，故用负边距居中 */
+   left: 50%;
+   margin-left: -118px;
+   width: 236px;
+   height: 280px;
+   background-image: url('assets/scoreboard.png');
+   background-repeat: no-repeat;
+
+   z-index: 1000;
+}
+
+#medal {
+   position: absolute;
+   opacity: 0;
+   top: 114px;
+   left: 32px;
+   width: 44px;
+   height: 44px;
+}
+
+#currentscore {
+   position: absolute;
+   top: 105px;
+   left: 107px;
+   width: 104px;
+   height: 14px;
+   text-align: right;
+}
+
+#currentscore img {
+   padding-left: 2px;
+}
+
+#highscore {
+   position: absolute;
+   top: 147px;
+   left: 107px;
+   width: 104px;
+   height: 14px;
+   text-align: right;
+}
+
+#highscore img {
+   padding-left: 2px;
+}
+
+#replay {
+   position: absolute;
+   opacity: 0;
+   top: 205px;
+   /* 重开按钮随结算面板居中 */
+   left: 50%;
+   margin-left: -35px;
+   height: 115px;
+   width: 70px;
+   cursor: pointer;
+}
+
+/* replay.png 原图宽 115px，压回按钮盒尺寸避免溢出结算面板 */
+#replay img {
+   display: block;
+   width: 70px;
+   height: 115px;
+}
+
+.boundingbox {
+   position: absolute;
+   display: none;
+   top: 0;
+   left: 0;
+   width: 0;
+   height: 0;
+   border: 1px solid red;
+}
+
+#player {
+   left: 60px;
+   top: 200px;
+}
+
+.bird {
+   position: absolute;
+   width: 34px;
+   height: 24px;
+   background-image: url('assets/bird.png');
+
+   animation: animBird 300ms steps(4) infinite;
+}
+
+.pipe {
+   position: absolute;
+   left: -100px;
+   width: 52px;
+   height: 100%;
+   z-index: 10;
+
+   animation: animPipe 7500ms linear;
+}
+
+.pipe_upper {
+   position: absolute;
+   top: 0;
+   width: 52px;
+   background-image: url('assets/pipe.png');
+   background-repeat: repeat-y;
+   background-position: center;
+}
+
+.pipe_upper:after {
+   content: "";
+   position: absolute;
+   bottom: 0;
+   width: 52px;
+   height: 26px;
+   background-image: url('assets/pipe-down.png');
+}
+
+.pipe_lower {
+   position: absolute;
+   bottom: 0;
+   width: 52px;
+   background-image: url('assets/pipe.png');
+   background-repeat: repeat-y;
+   background-position: center;
+}
+
+.pipe_lower:after {
+   content: "";
+   position: absolute;
+   top: 0;
+   width: 52px;
+   height: 26px;
+   background-image: url('assets/pipe-up.png');
+}
+
+#footer {
+   position: absolute;
+   bottom: 3px;
+   left: 3px;
+}
+
+#footer a,
+#footer a:link,
+#footer a:visited,
+#footer a:hover,
+#footer a:active {
+   display: block;
+   padding: 2px;
+   text-decoration: none;
+   color: #fff;
+}
