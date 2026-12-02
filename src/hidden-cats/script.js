@@ -125,6 +125,7 @@
         /* ===== 游戏状态 ===== */
         let state = {};
         let catSprites = null;
+        const sceneImages = {};
         let viewFrame = null;
         let hintMarker = null;
         let winTimer = null;
@@ -312,9 +313,10 @@
                 ctx.fill();
                 ctx.stroke();
             } else {
-                /* 叠印让奶油色底透出原场景线条，减少猫咪像贴纸一样浮在画面上的感觉。 */
-                ctx.globalCompositeOperation = "multiply";
-                ctx.globalAlpha = 0.76;
+                /* 细密插画需要保留适度底色，才能分辨猫咪轮廓。 */
+                const scene = sceneImages[state.sceneTemplate];
+                ctx.globalCompositeOperation = scene && scene.complete && scene.naturalWidth ? "source-over" : "multiply";
+                ctx.globalAlpha = 0.8;
             }
             ctx.drawImage(catSprites, spriteX, spriteY, CAT_SPRITE_SIZE, CAT_SPRITE_SIZE, -half, -half, half * 2, half * 2);
             ctx.restore();
@@ -1566,6 +1568,7 @@
             winTimer = null;
             touchMoved = true;
             initState(level, levelSeed);
+            loadSceneImage(state.sceneTemplate);
             const size = state.size;
             const cats = state.totalCats;
             const obs = obstacleCount(cats, level);
@@ -1624,6 +1627,18 @@
         }
 
         /* ===== 渲染 ===== */
+        function loadSceneImage(template) {
+            if (sceneImages[template]) return;
+            const image = document.createElement("img");
+            sceneImages[template] = image;
+            image.addEventListener("load", () => {
+                if (state.sceneTemplate !== template) return;
+                buildBackgroundCache();
+                renderScene();
+            });
+            image.src = `assets/scene-${template}.webp`;
+        }
+
         function buildBackgroundCache() {
             if (typeof document.createElement !== "function") {
                 state.backgroundCanvas = null;
@@ -1644,8 +1659,13 @@
             canvas = cache;
             ctx = cacheCtx;
             try {
-                drawTravelSketchScene(size);
-                state.obstacles.forEach(drawObstacle);
+                const image = sceneImages[state.sceneTemplate];
+                if (image && image.complete && image.naturalWidth) {
+                    ctx.drawImage(image, 0, 0, size, size);
+                } else {
+                    drawTravelSketchScene(size);
+                    state.obstacles.forEach(drawObstacle);
+                }
             } finally {
                 canvas = activeCanvas;
                 ctx = activeCtx;
@@ -1840,7 +1860,30 @@
             endTouch(e);
         });
 
+        let mousePan = null;
+        let mouseDragged = false;
+        wrap.addEventListener("pointerdown", (e) => {
+            if (state.won || e.pointerType !== "mouse" || e.button !== 0) return;
+            cancelHintView();
+            mouseDragged = false;
+            mousePan = { x: e.clientX, y: e.clientY, offsetX: state.offsetX, offsetY: state.offsetY };
+            wrap.setPointerCapture(e.pointerId);
+        });
+        wrap.addEventListener("pointermove", (e) => {
+            if (!mousePan || e.pointerType !== "mouse") return;
+            const dx = e.clientX - mousePan.x;
+            const dy = e.clientY - mousePan.y;
+            if (!mouseDragged && Math.hypot(dx, dy) <= 5) return;
+            mouseDragged = true;
+            state.offsetX = mousePan.offsetX + dx;
+            state.offsetY = mousePan.offsetY + dy;
+            applyTransform();
+        });
+        wrap.addEventListener("pointerup", () => { mousePan = null; });
+        wrap.addEventListener("pointercancel", () => { mousePan = null; mouseDragged = false; });
+
         wrap.addEventListener("click", (e) => {
+            if (mouseDragged) { mouseDragged = false; return; }
             if (state.won || Date.now() - lastTouchTapAt < 500) return;
             handleTap(e.clientX, e.clientY);
         });

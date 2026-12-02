@@ -67,6 +67,7 @@ function createElement(id) {
         },
         appendChild() {},
         remove() {},
+        setPointerCapture() {},
         addEventListener(type, listener) { listeners.set(type, listener); },
         dispatch(type, event = {}) { listeners.get(type)?.(event); },
         setAttribute() {},
@@ -345,6 +346,14 @@ function testViewAndResultStayWithCurrentLevel() {
     sendTouch("touchmove", [touch(50, 300)]);
     assert(sandbox.readState().offsetX === pinchOffset + 20, "remaining finger should pan from the end of the pinch");
     sendTouch("touchcancel", []);
+
+    const dragStart = sandbox.readState().offsetX;
+    wrap.dispatch("pointerdown", { pointerType: "mouse", pointerId: 1, button: 0, clientX: 100, clientY: 300 });
+    wrap.dispatch("pointermove", { pointerType: "mouse", clientX: 120, clientY: 300 });
+    wrap.dispatch("pointerup", { pointerType: "mouse" });
+    wrap.dispatch("click", { clientX: 120, clientY: 300 });
+    assert(sandbox.readState().offsetX === dragStart + 20, "mouse drag should pan the zoomed scene");
+    assert(sandbox.readState().steps === 0, "mouse drag should not count as a click");
 
     element("btnHint").dispatch("click");
     assert(frames.size === 1, "hint should start a view animation");

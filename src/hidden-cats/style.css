@@ -632,3 +632,121 @@
                 padding-right: 10px;
             }
         }
+
+        /* 画册式游戏界面 */
+        body {
+            background: #e7d8c4;
+        }
+
+        body .game-back-btn {
+            left: max(12px, calc((100vw - 1180px) / 2 + 12px));
+            background: #fffaf2;
+            color: #72513b;
+            border: 1px solid #d9c7b2;
+            border-radius: 8px;
+            box-shadow: none;
+        }
+
+        .game-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            background: #faf5eb;
+            box-shadow: 0 0 55px rgba(75, 49, 32, 0.12);
+        }
+
+        .game-header {
+            padding: 14px 26px 12px 104px;
+            background: #faf5eb;
+            border-color: #e5d6c3;
+            box-shadow: none;
+        }
+
+        .game-title {
+            font-family: Georgia, "Songti SC", "SimSun", serif;
+            font-size: 23px;
+            letter-spacing: 0.12em;
+        }
+
+        .game-level { color: #856f5a; }
+        .game-level small {
+            background: transparent;
+            color: #9b6546;
+            padding: 0 0 0 8px;
+        }
+
+        .game-stats { gap: 28px; color: #8b7560; }
+        .stat-item { gap: 9px; }
+        .stat-value { color: #503b2e; }
+
+        .progress-bar-container {
+            padding: 10px 26px 12px;
+            background: #faf5eb;
+        }
+
+        .progress-info { font-size: 13px; }
+        .progress-label { color: #806c58; }
+        .progress-count { color: #a35535; }
+        .progress-track { height: 6px; background: #e8dece; box-shadow: none; }
+        .progress-fill { background: #b77250; }
+
+        .canvas-wrap {
+            min-height: 0;
+            background: #d6c4ad;
+            background-image: repeating-linear-gradient(90deg, transparent 0 119px, rgba(87, 58, 36, 0.035) 120px 121px);
+        }
+
+        .canvas-wrap canvas {
+            border: 0;
+            box-shadow: 0 6px 24px rgba(73, 48, 30, 0.22);
+        }
+
+        @media (pointer: fine) {
+            .canvas-wrap { cursor: grab; }
+            .canvas-wrap:active { cursor: grabbing; }
+        }
+
+        .game-footer {
+            justify-content: center;
+            padding: 12px 20px max(14px, env(safe-area-inset-bottom));
+            background: #faf5eb;
+            border-color: #e5d6c3;
+            box-shadow: none;
+        }
+
+        .game-footer .btn {
+            max-width: 176px;
+            min-height: 44px;
+            padding: 8px 6px;
+            border: 1px solid #d9c7b2;
+            border-radius: 8px;
+            background: #fffaf2;
+            color: #72513b;
+            box-shadow: none;
+            font-size: 14px;
+        }
+
+        .game-footer .btn-hint {
+            background: #a76044;
+            border-color: #a76044;
+            color: #fffaf2;
+        }
+
+        .game-footer .btn:active { transform: translateY(1px); box-shadow: none; }
+        .game-footer .btn:focus-visible { outline: 3px solid #af7252; outline-offset: 3px; }
+        .hint-badge { background: #d79b65; }
+
+        .modal {
+            background: #fffaf2;
+            border: 1px solid #ddccb6;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .game-header { padding: 10px 14px 9px 100px; }
+            .game-title { font-size: 19px; }
+            .game-stats { gap: 12px; font-size: 12px; }
+            .stat-item { gap: 4px; }
+            .progress-bar-container { padding: 8px 14px 10px; }
+            .game-footer { gap: 6px; padding: 9px 10px max(11px, env(safe-area-inset-bottom)); }
+            .game-footer .btn { font-size: 12px; }
+        }
