@@ -17,6 +17,7 @@ last_updated: 2026-10-11
 | game-hub | 首页年龄筛选 Tab | approved | [age-filter.md](game-hub/age-filter.md) | REQ-GH001 |
 | game-hub | 首页设备筛选 Tab | approved | [device-filter.md](game-hub/device-filter.md) | REQ-GH002 |
 | game-hub | 游戏页首次进入玩法提示条与「?」入口 | approved | [first-play-tip.md](game-hub/first-play-tip.md) | REQ-GH003 |
+| game-hub | 平台大厅与试点游戏 React 化（react 分支） | draft | [react-migration.md](game-hub/react-migration.md) | REQ-GH004 |
 | tangram | 七巧板核心玩法 | approved | [core-game.md](tangram/core-game.md) | REQ-TG001 |
 | clock-learning | 时钟认知核心玩法 | approved | [core-game.md](clock-learning/core-game.md) | REQ-CL001 |
 | shopping-cashier | 购物小掌柜核心玩法 | approved | [core-game.md](shopping-cashier/core-game.md) | REQ-SP001 |
@@ -37,5 +38,5 @@ last_updated: 2026-10-11
 
 ## 跨模块
 
-- `architecture.md`：暂无（跨模块公共实现目前仅有游戏页共享脚本：`game-back.js` 返回按钮、`game-tip.js` 首次玩法提示，后者设计见 [game-hub/first-play-tip.md](game-hub/first-play-tip.md)）。
+- `architecture.md`：跨模块架构：React 线（[DES-ARCH001](architecture.md)，react 分支技术栈、目录、构建部署与迁移策略；draft）。静态线跨模块公共实现目前仅有游戏页共享脚本：`game-back.js` 返回按钮、`game-tip.js` 首次玩法提示，后者设计见 [game-hub/first-play-tip.md](game-hub/first-play-tip.md)。
 - `设计文档.md`：旧版兼容入口，仅含历史内容，不追加新章节。

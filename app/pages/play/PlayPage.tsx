@@ -1,0 +1,31 @@
+/*
+ * 游戏页路由分发：已转换游戏按注册表挂载 React 页面；
+ * 未转换 slug 兜底重定向到原静态页（正常入口由大厅直跳静态页，此路径仅兜底）。
+ */
+import { useEffect } from "react";
+import type { ComponentType } from "react";
+import { Navigate, useParams } from "react-router-dom";
+import { getCatalog } from "@/lib/catalog";
+
+/* 每转换一款游戏在此登记 slug → 页面组件 */
+const GAME_PAGES: Record<string, ComponentType> = {};
+
+const BASE_URL = import.meta.env.BASE_URL;
+
+export default function PlayPage() {
+  const { slug } = useParams<{ slug: string }>();
+
+  const RegisteredPage = slug ? GAME_PAGES[slug] : undefined;
+  const game = RegisteredPage ? undefined : getCatalog().find((entry) => entry.slug === slug);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 640;
+  const staticPath = game ? (isMobile && game.mobilePath ? game.mobilePath : game.path) : null;
+
+  useEffect(() => {
+    if (staticPath) window.location.replace(`${BASE_URL}${staticPath}`);
+  }, [staticPath]);
+
+  if (RegisteredPage) return <RegisteredPage />;
+  /* 目录里也不存在该 slug：回大厅 */
+  if (!game) return <Navigate to="/" replace />;
+  return null;
+}

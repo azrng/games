@@ -34,6 +34,10 @@ last_updated: 2026-10-08
 | game-hub | 首页目录适龄分类结构 | 契约 | superseded（已落地为 `src/data/games.js`） | [doc/contracts/game-hub/age-filter.md](contracts/game-hub/age-filter.md) |
 | game-hub | 首页设备筛选 Tab | 需求 | approved | [doc/requirements/game-hub/device-filter.md](../requirements/game-hub/device-filter.md) |
 | game-hub | 首页设备筛选 Tab | 设计 | approved | [doc/design/game-hub/device-filter.md](design/game-hub/device-filter.md) |
+| game-hub | 平台 React 线：大厅与试点游戏迁移（react 分支） | 需求 | draft | [doc/requirements/game-hub/react-migration.md](../requirements/game-hub/react-migration.md) |
+| game-hub | 平台大厅与试点游戏 React 化（react 分支） | 设计 | draft | [doc/design/game-hub/react-migration.md](design/game-hub/react-migration.md) |
+| game-hub | React 线与静态线数据兼容 | 契约 | draft | [doc/contracts/game-hub/react-migration.md](contracts/game-hub/react-migration.md) |
+| global | 跨模块架构：React 线（react 分支） | 设计 | draft | [doc/design/architecture.md](design/architecture.md) |
 | color-challenge | 色觉挑战核心玩法 | 需求 | approved | [doc/requirements/color-challenge/core-game.md](../requirements/color-challenge/core-game.md) |
 | sliding-puzzle | 数字华容道核心玩法 | 需求 | approved | [doc/requirements/sliding-puzzle/core-game.md](../requirements/sliding-puzzle/core-game.md) |
 | hidden-cats | 找猫咪核心玩法 | 需求 | approved | [doc/requirements/hidden-cats/core-game.md](../requirements/hidden-cats/core-game.md) |

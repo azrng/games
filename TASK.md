@@ -22,4 +22,5 @@
 | 任务 ID | 任务名称 | 任务状态 | 最近更新时间 |
 | ------- | -------- | -------- | ------------ |
 | T072 | 冰火神庙（森林冰火人 web 版）接入平台（REVIEW 待用户验收；已提交 bc9a9f6 带已知 bug 先行上架，用户后续报障后修复再按同步流程重打）：fw-temples 新增 vite.web.config.ts（root=src/renderer/base=./）+ web-ipc.ts（IpcSdk 的 localStorage 实现，合并/解锁/重置/信封语义对齐桌面版，音量缺省 60/80 修正 CON-BH001 失真）+ main.tsx 无桥装桥分支 + build:web 脚本；GameSelectPage 增 web 宿主专属「返回大厅」按钮（UA 判定，桌面不渲染）；产物 20MB 拷入 src/binghuo-shenmiao + games.js 注册（device desktop）；DES-BH001 补桌面版更新同步流程；验证：typecheck 0 错误 + 源仓 vitest 48/48 + audit 0 错误 + 全仓 smoke 31/31 + 浏览器实测（大厅卡片→游戏选择页→返回大厅回跳、forest-A01 渲染/按键/计时、页面内 ipc 语义逐项断言：合并取最小/钻石并集/解锁不覆盖/历史前插截断20/越界 INVALID_ARGUMENT/损坏键重建/重置保设置、四包选关页装载抽样 + crystal-P02 谜题关画布零错误、刷新进度持久） | REVIEW | 2026-10-13 |
+| T077 | React 迁移：react 分支+大厅+试点 | DOING | 2026-12-03 |
 

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * 设计 token 实现资源：取值沿用静态线 src/css/variables.css（视觉基线不变）。
+ * 唯一事实源为根目录 design-system.yaml（Tailwind/shadcn 基线），此处不得另起平行取值。
+ */
+:root {
+  --background: #eff3f8;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --primary: #2957c8;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f8fb;
+  --secondary-foreground: #172033;
+  --muted: #f6f8fb;
+  --muted-foreground: #5d6880;
+  --accent: #e8efff;
+  --accent-foreground: #172033;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d7deea;
+  --border-strong: #b8c4d8;
+  --input: #d7deea;
+  --ring: #2957c8;
+  --app-transition: 220ms;
+}
+
+@theme inline {
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* 圆角与阴影沿用静态线 token：sm=12 / md=16 / lg=24，卡片双档阴影 */
+  --radius-xs: 4px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card-soft: 0 10px 24px rgba(31, 50, 81, 0.08);
+  --shadow-card: 0 18px 40px rgba(31, 50, 81, 0.12);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  /* 页面底色沿用静态线：左上角品牌蓝光晕 + 上下渐变 */
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(circle at top left, color-mix(in srgb, var(--primary) 12%, transparent), transparent 28%),
+      linear-gradient(180deg, #f7f9fc 0%, var(--background) 100%);
+  }
+}
