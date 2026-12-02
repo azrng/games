@@ -52,6 +52,7 @@ function createCanvasContext() {
 }
 
 function createElement(id) {
+    const listeners = new Map();
     return {
         id,
         style: {},
@@ -66,7 +67,8 @@ function createElement(id) {
         },
         appendChild() {},
         remove() {},
-        addEventListener() {},
+        addEventListener(type, listener) { listeners.set(type, listener); },
+        dispatch(type, event = {}) { listeners.get(type)?.(event); },
         setAttribute() {},
         scrollTop: 0,
         scrollHeight: 360,
@@ -117,6 +119,11 @@ function createSandbox() {
         "comboToast",
         "shareToast",
         "modalStars",
+        "modalLevel",
+        "modalCats",
+        "modalSteps",
+        "modalTime",
+        "modalBestLevel",
         "modalRating",
         "modalLevelBest",
     ].forEach((id) => elements.set(`#${id}`, createElement(id)));
@@ -201,6 +208,7 @@ function testPageBootsAndRegistersCatalog() {
     assert(source.includes("shareToast.textContent"), "share feedback should not reuse proximity feedback");
     assert(source.includes("whiskerSpread"), "cat variants should vary whiskers");
     assert(source.includes("traceCatOutline"), "cat poses should use continuous single-path silhouettes");
+    assert(source.includes('spriteSheet.src = "assets/cats.webp"') && fs.existsSync(path.join(root, "hidden-cats", "assets", "cats.webp")), "page should load the bundled cat sprite sheet");
     assert(source.includes("CAT_POSE_COUNT"), "cat shapes should be driven by an explicit pose count constant");
     assert(source.includes("% CAT_POSE_COUNT"), "cat drawing should wrap variants across every pose");
     assert(source.includes("expandCatPose"), "cat placement should expand base poses into extended shapes");
@@ -291,7 +299,75 @@ function testAllEightCatPosesAppear() {
     assert(Array.isArray(seen) && seen.length === 8, `all 8 cat poses should appear across levels, got: ${JSON.stringify(seen)}`);
 }
 
+function testViewAndResultStayWithCurrentLevel() {
+    const sandbox = createSandbox();
+    const callbacks = new Map();
+    const frames = new Map();
+    const storage = new Map();
+    let nextId = 0;
+    sandbox.setTimeout = (callback, delay) => {
+        callbacks.set(++nextId, { callback, delay });
+        return nextId;
+    };
+    sandbox.clearTimeout = (id) => callbacks.delete(id);
+    sandbox.requestAnimationFrame = (callback) => {
+        frames.set(++nextId, callback);
+        return nextId;
+    };
+    sandbox.cancelAnimationFrame = (id) => frames.delete(id);
+    sandbox.localStorage.getItem = (key) => storage.get(key);
+    sandbox.localStorage.setItem = (key, value) => storage.set(key, String(value));
+    const js = fs.readFileSync(jsPath, "utf8").replace("generateLevel(1);", `
+        generateLevel(1, 12345);
+        globalThis.readState = () => state;
+    `);
+    vm.runInNewContext(js, sandbox);
+    const element = (id) => sandbox.document.querySelector(`#${id}`);
+    const wrap = element("canvasWrap");
+    const touch = (clientX, clientY) => ({ clientX, clientY });
+    const sendTouch = (type, touches, changedTouches = []) => {
+        wrap.dispatch(type, { touches, changedTouches, preventDefault() {} });
+    };
+    const a = touch(130, 300);
+    const b = touch(140, 300);
+    sendTouch("touchstart", [a]);
+    sendTouch("touchstart", [a, b]);
+    sendTouch("touchend", [a], [b]);
+    sendTouch("touchend", [], [a]);
+    assert(sandbox.readState().steps === 0, "lifting two fingers should not count as taps");
+
+    sendTouch("touchstart", [a]);
+    sendTouch("touchstart", [a, b]);
+    sendTouch("touchmove", [touch(30, 300), touch(240, 300)]);
+    const first = touch(30, 300);
+    sendTouch("touchend", [first], [b]);
+    const pinchOffset = sandbox.readState().offsetX;
+    sendTouch("touchmove", [touch(50, 300)]);
+    assert(sandbox.readState().offsetX === pinchOffset + 20, "remaining finger should pan from the end of the pinch");
+    sendTouch("touchcancel", []);
+
+    element("btnHint").dispatch("click");
+    assert(frames.size === 1, "hint should start a view animation");
+    element("btnResetView").dispatch("click");
+    assert(frames.size === 0, "reset should cancel the pending hint animation");
+
+    const state = sandbox.readState();
+    for (const cat of state.cats) {
+        wrap.dispatch("click", {
+            clientX: cat.x * state.scale + state.offsetX,
+            clientY: cat.y * state.scale + state.offsetY,
+        });
+    }
+    assert(state.won, "finding every cat should finish the level");
+    assert(storage.get("hidden-cats-best-level") === "1", "completed progress should be saved immediately");
+    assert([...callbacks.values()].some(({ delay }) => delay === 400), "win overlay should still wait for the final hit animation");
+    element("btnRestart").dispatch("click");
+    assert(sandbox.readState().steps === 0 && sandbox.readState().levelSeed === state.levelSeed, "restart should reset progress and preserve the scene");
+    assert(![...callbacks.values()].some(({ delay }) => delay === 400), "restart should cancel the previous level's delayed overlay");
+}
+
 testPageBootsAndRegistersCatalog();
 testAllEightCatPosesAppear();
+testViewAndResultStayWithCurrentLevel();
 
 console.log("hidden cats smoke test passed");

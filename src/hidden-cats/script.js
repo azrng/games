@@ -11,6 +11,8 @@
         const CAT_LINE = "#8a5a3b";
         /* 猫咪姿势数量：0-3 基础姿势（坐/蹲/蜷/站），4-7 扩展姿势（伸懒腰/拱背/趴平/回望） */
         const CAT_POSE_COUNT = 8;
+        const CAT_SPRITE_SIZE = 144;
+        const CAT_SPRITE_COLUMNS = 4;
 
         const SCENE_TEMPLATES = ["travel", "harbor", "library", "garden", "kitchen", "museum"];
         const LEVEL_DIFFICULTY = [
@@ -122,6 +124,10 @@
 
         /* ===== 游戏状态 ===== */
         let state = {};
+        let catSprites = null;
+        let viewFrame = null;
+        let hintMarker = null;
+        let winTimer = null;
 
         function initState(level, levelSeed) {
             const size = canvasSize(level);
@@ -148,6 +154,7 @@
                 elapsed: 0,
                 timerInterval: null,
                 scale: 1,
+                minScale: MIN_SCALE,
                 offsetX: 0,
                 offsetY: 0,
                 won: false,
@@ -284,6 +291,36 @@
         }
 
         function drawCat(cx, cy, size, rotation, variant, found) {
+            if (!catSprites) {
+                drawCatFallback(cx, cy, size, rotation, variant, found);
+                return;
+            }
+
+            const pose = variant % CAT_POSE_COUNT;
+            const spriteX = (pose % CAT_SPRITE_COLUMNS) * CAT_SPRITE_SIZE;
+            const spriteY = Math.floor(pose / CAT_SPRITE_COLUMNS) * CAT_SPRITE_SIZE;
+            const half = size * 0.64;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rotation);
+            if (found) {
+                ctx.fillStyle = "rgba(255, 152, 56, 0.38)";
+                ctx.strokeStyle = "#d97706";
+                ctx.lineWidth = Math.max(2.2, size * 0.06);
+                ctx.beginPath();
+                ctx.arc(0, 0, half, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            } else {
+                /* 叠印让奶油色底透出原场景线条，减少猫咪像贴纸一样浮在画面上的感觉。 */
+                ctx.globalCompositeOperation = "multiply";
+                ctx.globalAlpha = 0.76;
+            }
+            ctx.drawImage(catSprites, spriteX, spriteY, CAT_SPRITE_SIZE, CAT_SPRITE_SIZE, -half, -half, half * 2, half * 2);
+            ctx.restore();
+        }
+
+        function drawCatFallback(cx, cy, size, rotation, variant, found) {
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(rotation);
@@ -1525,6 +1562,9 @@
 
         function generateLevel(level, levelSeed = createLevelSeed(level)) {
             stopTimer();
+            clearTimeout(winTimer);
+            winTimer = null;
+            touchMoved = true;
             initState(level, levelSeed);
             const size = state.size;
             const cats = state.totalCats;
@@ -1632,11 +1672,13 @@
 
         /* ===== 画布视口变换 ===== */
         function fitCanvasToView() {
+            cancelHintView();
             const vw = wrap.clientWidth;
             const vh = wrap.clientHeight;
             const size = state.size;
             const fitScale = Math.min(vw / size, vh / size);
-            state.scale = fitScale * 0.9;
+            state.scale = Math.min(MAX_SCALE, fitScale * 0.9);
+            state.minScale = Math.min(MIN_SCALE, state.scale);
             state.offsetX = (vw - size * state.scale) / 2;
             state.offsetY = (vh - size * state.scale) / 2;
             applyTransform();
@@ -1648,7 +1690,12 @@
             canvas.style.transformOrigin = "0 0";
         }
 
+        function clampScale(scale) {
+            return Math.max(state.minScale, Math.min(MAX_SCALE, scale));
+        }
+
         function animateViewTo(targetScale, targetOffsetX, targetOffsetY, duration = 520, onComplete) {
+            cancelHintView();
             const startScale = state.scale;
             const startOffsetX = state.offsetX;
             const startOffsetY = state.offsetY;
@@ -1664,13 +1711,21 @@
                 applyTransform();
 
                 if (pct < 1) {
-                    requestAnimationFrame(step);
-                } else if (onComplete) {
-                    onComplete();
+                    viewFrame = requestAnimationFrame(step);
+                } else {
+                    viewFrame = null;
+                    onComplete?.();
                 }
             }
 
-            requestAnimationFrame(step);
+            viewFrame = requestAnimationFrame(step);
+        }
+
+        function cancelHintView() {
+            if (viewFrame !== null) cancelAnimationFrame(viewFrame);
+            viewFrame = null;
+            hintMarker?.remove();
+            hintMarker = null;
         }
 
         function clampView() {
@@ -1697,32 +1752,53 @@
         }
 
         /* ===== 触控交互 ===== */
-        let pinchStartDist = 0;
-        let pinchStartScale = 1;
+        let pinchDist = 0;
+        let pinchX = 0, pinchY = 0;
         let panStartX = 0, panStartY = 0;
         let panStartOffX = 0, panStartOffY = 0;
         let touchStartTime = 0;
         let touchMoved = false;
         let lastTouchTapAt = 0;
 
-        function getTouchDist(t1, t2) {
-            return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+        function startPan(touch) {
+            panStartX = touch.clientX;
+            panStartY = touch.clientY;
+            panStartOffX = state.offsetX;
+            panStartOffY = state.offsetY;
+        }
+
+        function trackPinch(touches) {
+            const a = touches[0], b = touches[1];
+            const rect = wrap.getBoundingClientRect();
+            const x = (a.clientX + b.clientX) / 2 - rect.left;
+            const y = (a.clientY + b.clientY) / 2 - rect.top;
+            const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+            if (pinchDist > 0 && dist > 0) {
+                const scale = clampScale(state.scale * dist / pinchDist);
+                const ratio = scale / state.scale;
+                state.offsetX = x - ratio * (pinchX - state.offsetX);
+                state.offsetY = y - ratio * (pinchY - state.offsetY);
+                state.scale = scale;
+                applyTransform();
+            }
+            pinchDist = dist;
+            pinchX = x;
+            pinchY = y;
         }
 
         wrap.addEventListener("touchstart", (e) => {
             if (state.won) return;
             e.preventDefault();
+            cancelHintView();
+            pinchDist = 0;
 
             if (e.touches.length === 1) {
                 touchStartTime = Date.now();
                 touchMoved = false;
-                panStartX = e.touches[0].clientX;
-                panStartY = e.touches[0].clientY;
-                panStartOffX = state.offsetX;
-                panStartOffY = state.offsetY;
-            } else if (e.touches.length === 2) {
-                pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
-                pinchStartScale = state.scale;
+                startPan(e.touches[0]);
+            } else {
+                touchMoved = true;
+                if (e.touches.length === 2) trackPinch(e.touches);
             }
         }, { passive: false });
 
@@ -1733,35 +1809,35 @@
             if (e.touches.length === 1) {
                 const dx = e.touches[0].clientX - panStartX;
                 const dy = e.touches[0].clientY - panStartY;
-                if (Math.abs(dx) > 5 || Math.abs(dy) > 5) touchMoved = true;
+                if (!touchMoved && Math.hypot(dx, dy) <= 5) return;
+                touchMoved = true;
                 state.offsetX = panStartOffX + dx;
                 state.offsetY = panStartOffY + dy;
                 applyTransform();
             } else if (e.touches.length === 2) {
-                touchMoved = true;
-                const dist = getTouchDist(e.touches[0], e.touches[1]);
-                const newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStartScale * (dist / pinchStartDist)));
-                const rect = wrap.getBoundingClientRect();
-                const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-                const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-                const ratio = newScale / state.scale;
-                state.offsetX = cx - ratio * (cx - state.offsetX);
-                state.offsetY = cy - ratio * (cy - state.offsetY);
-                state.scale = newScale;
-                applyTransform();
+                trackPinch(e.touches);
             }
         }, { passive: false });
 
-        wrap.addEventListener("touchend", (e) => {
+        function endTouch(e) {
             if (state.won) return;
+            pinchDist = 0;
+            if (e.touches.length === 1) startPan(e.touches[0]);
+            if (e.touches.length === 2) trackPinch(e.touches);
 
             /* 判断点击（非滑动、短按） */
             const elapsed = Date.now() - touchStartTime;
-            if (!touchMoved && e.changedTouches.length === 1 && elapsed < 300) {
+            if (!touchMoved && e.touches.length === 0 && e.changedTouches.length === 1 && elapsed < 300) {
                 const t = e.changedTouches[0];
                 handleTap(t.clientX, t.clientY);
                 lastTouchTapAt = Date.now();
             }
+        }
+
+        wrap.addEventListener("touchend", endTouch);
+        wrap.addEventListener("touchcancel", (e) => {
+            touchMoved = true;
+            endTouch(e);
         });
 
         wrap.addEventListener("click", (e) => {
@@ -1772,12 +1848,14 @@
         wrap.addEventListener("wheel", (e) => {
             if (state.won) return;
             e.preventDefault();
+            if (e.deltaY === 0) return;
+            cancelHintView();
             const rect = wrap.getBoundingClientRect();
             const cx = e.clientX - rect.left;
             const cy = e.clientY - rect.top;
             const direction = e.deltaY > 0 ? -1 : 1;
             const factor = direction > 0 ? 1.12 : 0.9;
-            const newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, state.scale * factor));
+            const newScale = clampScale(state.scale * factor);
             const ratio = newScale / state.scale;
             state.offsetX = cx - ratio * (cx - state.offsetX);
             state.offsetY = cy - ratio * (cy - state.offsetY);
@@ -1795,9 +1873,9 @@
         }
 
         function handleTap(sx, sy) {
+            cancelHintView();
             const { x, y } = screenToCanvas(sx, sy);
             state.steps++;
-            updateUI();
 
             /* 检查是否命中猫咪 */
             let hit = null;
@@ -1824,12 +1902,13 @@
                 if (state.foundCount >= state.totalCats) {
                     state.won = true;
                     stopTimer();
-                    setTimeout(showWinModal, 400);
+                    finishLevel();
                 }
             } else {
                 resetCombo();
                 showMissMarker(sx, sy);
                 showProximityFeedback(x, y);
+                updateUI();
             }
         }
 
@@ -1880,7 +1959,11 @@
             el.className = "hint-marker";
             el.style.cssText = `left:${left}px;top:${top}px;width:${size}px;height:${size}px;`;
             wrap.appendChild(el);
-            setTimeout(() => el.remove(), 1250);
+            hintMarker = el;
+            setTimeout(() => {
+                el.remove();
+                if (hintMarker === el) hintMarker = null;
+            }, 1250);
         }
 
         let proximityTimer = null;
@@ -2015,7 +2098,7 @@
         }
 
         /* ===== 通关弹层 ===== */
-        function showWinModal() {
+        function finishLevel() {
             const best = getBestLevel();
             if (state.level > best) {
                 saveBestLevel(state.level);
@@ -2042,8 +2125,11 @@
             $("#modalStars").setAttribute("aria-label", `本关 ${stars} 星`);
             $("#modalRating").textContent = state.maxCombo >= 2 ? `${ratingText(stars)} 最高 ${state.maxCombo} 连击已计入星级。` : ratingText(stars);
 
-            winOverlay.classList.add("show");
-            showWinConfetti();
+            winTimer = setTimeout(() => {
+                winTimer = null;
+                winOverlay.classList.add("show");
+                showWinConfetti();
+            }, 400);
         }
 
         function hideWinModal() {
@@ -2260,4 +2346,10 @@
         /* ===== 启动 ===== */
         generateLevel(1);
         showIntroIfNeeded();
+        const spriteSheet = document.createElement("img");
+        spriteSheet.addEventListener("load", () => {
+            catSprites = spriteSheet;
+            renderScene();
+        });
+        spriteSheet.src = "assets/cats.webp";
     })();
