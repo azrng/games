@@ -6,9 +6,14 @@ import { useEffect } from "react";
 import type { ComponentType } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { getCatalog } from "@/lib/catalog";
+import Game2048Page from "@/games/game2048/Game2048Page";
+import SnakeGamePage from "@/games/snake/SnakeGamePage";
 
 /* 每转换一款游戏在此登记 slug → 页面组件 */
-const GAME_PAGES: Record<string, ComponentType> = {};
+const GAME_PAGES: Record<string, ComponentType> = {
+  "2048": Game2048Page,
+  snake: SnakeGamePage,
+};
 
 const BASE_URL = import.meta.env.BASE_URL;
 

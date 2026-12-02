@@ -27,7 +27,7 @@ related:
 
 | 游戏 | 键 | 形状 | 最终事实来源（落地后） |
 | --- | --- | --- | --- |
-| 2048 | `app_game_2048_best`（旧键 `app_bestScore` 兼容读） | 字符串数字 | `app/lib/storage.ts` 与 `app/games/game2048` 类型定义 |
+| 2048 | `app_game_2048_best_score`（旧键 `app_bestScore` 兼容读） | 字符串数字 | `app/lib/storage.ts` 与 `app/games/game2048` 类型定义 |
 | 2048 | `app_game_2048_game_state` | JSON：局内状态（棋盘、分数、可撤销历史），字段随静态版 `src/2048/script.js` 保存结构对齐 | 同上 |
 | 贪吃蛇 | `snake-best` | 字符串数字 | `app/games/snake` 类型定义 |
 

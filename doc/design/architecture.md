@@ -104,7 +104,16 @@ React 源码放仓库根 `app/` 目录（frontend-AGENTS 推荐布局的 `src/` 
 - 已转换游戏与 React 大厅：按 frontend-AGENTS「前端暂不考虑单元测试」，以手动 smoke test 为准——dev server 起服务后用浏览器自动化走查核心闭环（筛选、跳转、两款试点游戏完整玩法、刷新持久化），不引入 vitest / Playwright 落库测试。
 - 提交前回归：`node tools/run-all-smoke.js` 全绿 + `node tools/audit-games.js` 0 错误 + `npm run build` 成功。
 
-## 8. 已知取舍与风险
+## 8. 双线合并注意事项（长期并行期间每次 merge master 必核对）
+
+- **全局主题统一**：视觉 token 的唯一事实源是根 `design-system.yaml`；两条线的实现资源（master 侧 `src/css/variables.css`、react 侧 `app/styles/globals.css`）取值必须与它一致。改视觉 token 的固定顺序：先改 design-system.yaml，再同步两线实现资源；任何一侧单独改值都视为未完成。
+- **master 新增游戏**：`src/data/games.js` 清单与静态目录 merge 后 React 大厅自动可见（卡片兜底 🎮/游戏）；须在 `app/lib/catalog.ts` 补该 slug 的 gameMeta（emoji/分类）与按 slug 卡片配色——以 master 侧 `src/css/custom.css` 中该游戏的 banner/tag 配色为准，两线视觉保持一致。
+- **master 改既有游戏视觉**：涉及卡片配色或共享样式的，同上一条同步进 catalog.ts / globals.css；纯游戏内部样式（`src/<game>/style.css`）随 merge 自动生效，无需 React 侧动作。
+- **根 `index.html` 冲突**：两线形态不同（React 入口 vs 静态大厅），冲突恒取 react 侧；master 侧若新增了全局脚本引用（如新共享 JS），评估改挂到 React 入口后再落。
+- **`package.json` / `app/` / `vite.config.ts`**：master 侧不存在，无冲突；react 侧新增依赖须更新 lockfile 并说明。
+- **`TASK.md` / 文档**：常规按行合并；`doc/design/architecture.md`、`doc/*/game-hub/react-migration.md` 仅 react 侧维护。
+
+## 9. 已知取舍与风险
 
 - **dist 体积**：静态区整体随产物发布（图片资源 27MB 主体与现状一致，无增量恶化）；smoke 测试文件已被排除。
 - **双线共用 Pages 站点**：react 手动部署会临时覆盖线上站点（下次 master push 自动还原）；不可接受时再拆独立环境，本批从简。
