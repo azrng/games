@@ -19,6 +19,16 @@ import HanziPartsPage from "@/games/hanzi-parts/HanziPartsPage";
 import WaterPourPage from "@/games/water-pour/WaterPourPage";
 import BalanceScalePage from "@/games/balance-scale/BalanceScalePage";
 import YibihuaPage from "@/games/yibihua/YibihuaPage";
+import MinesweeperPage from "@/games/minesweeper/MinesweeperPage";
+import NonogramPage from "@/games/nonogram/NonogramPage";
+import PatternQuestPage from "@/games/pattern-quest/PatternQuestPage";
+import CodeRobotPage from "@/games/code-robot/CodeRobotPage";
+import SlidingPuzzlePage from "@/games/sliding-puzzle/SlidingPuzzlePage";
+import MathHeroPage from "@/games/math-hero/MathHeroPage";
+import TetrisPage from "@/games/tetris/TetrisPage";
+import BreakoutPage from "@/games/breakout/BreakoutPage";
+import MazePage from "@/games/maze/MazePage";
+import ZhPoemPage from "@/games/zh-poem/ZhPoemPage";
 
 /* 每转换一款游戏在此登记 slug → 页面组件 */
 const GAME_PAGES: Record<string, ComponentType> = {
@@ -35,6 +45,16 @@ const GAME_PAGES: Record<string, ComponentType> = {
   "water-pour": WaterPourPage,
   "balance-scale": BalanceScalePage,
   yibihua: YibihuaPage,
+  minesweeper: MinesweeperPage,
+  nonogram: NonogramPage,
+  "pattern-quest": PatternQuestPage,
+  "code-robot": CodeRobotPage,
+  "sliding-puzzle": SlidingPuzzlePage,
+  "math-hero": MathHeroPage,
+  tetris: TetrisPage,
+  breakout: BreakoutPage,
+  maze: MazePage,
+  "zh-poem": ZhPoemPage,
 };
 
 const BASE_URL = import.meta.env.BASE_URL;
