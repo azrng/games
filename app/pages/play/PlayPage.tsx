@@ -29,6 +29,17 @@ import TetrisPage from "@/games/tetris/TetrisPage";
 import BreakoutPage from "@/games/breakout/BreakoutPage";
 import MazePage from "@/games/maze/MazePage";
 import ZhPoemPage from "@/games/zh-poem/ZhPoemPage";
+import ShoppingCashierPage from "@/games/shopping-cashier/ShoppingCashierPage";
+import PipesPage from "@/games/pipes/PipesPage";
+import SokobanPage from "@/games/sokoban/SokobanPage";
+import PinyinTypingPage from "@/games/pinyin-typing/PinyinTypingPage";
+import TypingCannonPage from "@/games/typing-cannon/TypingCannonPage";
+import TangramPage from "@/games/tangram/TangramPage";
+import GomokuPage from "@/games/gomoku-advanced/GomokuPage";
+import AnimalFlipChessPage from "@/games/animal-flip-chess/AnimalFlipChessPage";
+import HiddenCatsPage from "@/games/hidden-cats/HiddenCatsPage";
+import FlappyBirdPage from "@/games/flappy-bird/FlappyBirdPage";
+import PlaneBattlePage from "@/games/plane-battle/PlaneBattlePage";
 
 /* 每转换一款游戏在此登记 slug → 页面组件 */
 const GAME_PAGES: Record<string, ComponentType> = {
@@ -55,6 +66,17 @@ const GAME_PAGES: Record<string, ComponentType> = {
   breakout: BreakoutPage,
   maze: MazePage,
   "zh-poem": ZhPoemPage,
+  "shopping-cashier": ShoppingCashierPage,
+  pipes: PipesPage,
+  sokoban: SokobanPage,
+  "pinyin-typing": PinyinTypingPage,
+  "typing-cannon": TypingCannonPage,
+  tangram: TangramPage,
+  "gomoku-advanced": GomokuPage,
+  "animal-flip-chess": AnimalFlipChessPage,
+  "hidden-cats": HiddenCatsPage,
+  "flappy-bird": FlappyBirdPage,
+  "plane-battle": PlaneBattlePage,
 };
 
 const BASE_URL = import.meta.env.BASE_URL;
