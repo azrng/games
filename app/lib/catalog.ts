@@ -167,4 +167,9 @@ export const CONVERTED_GAMES: ReadonlySet<string> = new Set([
   "math-24",
   "memory-match",
   "mini-sudoku",
+  "clock-learning",
+  "hanzi-parts",
+  "water-pour",
+  "balance-scale",
+  "yibihua",
 ]);

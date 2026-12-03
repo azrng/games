@@ -14,6 +14,11 @@ import LightsOutPage from "@/games/lights-out/LightsOutPage";
 import Math24Page from "@/games/math-24/Math24Page";
 import MemoryMatchPage from "@/games/memory-match/MemoryMatchPage";
 import MiniSudokuPage from "@/games/mini-sudoku/MiniSudokuPage";
+import ClockLearningPage from "@/games/clock-learning/ClockLearningPage";
+import HanziPartsPage from "@/games/hanzi-parts/HanziPartsPage";
+import WaterPourPage from "@/games/water-pour/WaterPourPage";
+import BalanceScalePage from "@/games/balance-scale/BalanceScalePage";
+import YibihuaPage from "@/games/yibihua/YibihuaPage";
 
 /* 每转换一款游戏在此登记 slug → 页面组件 */
 const GAME_PAGES: Record<string, ComponentType> = {
@@ -25,6 +30,11 @@ const GAME_PAGES: Record<string, ComponentType> = {
   "math-24": Math24Page,
   "memory-match": MemoryMatchPage,
   "mini-sudoku": MiniSudokuPage,
+  "clock-learning": ClockLearningPage,
+  "hanzi-parts": HanziPartsPage,
+  "water-pour": WaterPourPage,
+  "balance-scale": BalanceScalePage,
+  yibihua: YibihuaPage,
 };
 
 const BASE_URL = import.meta.env.BASE_URL;
