@@ -158,4 +158,13 @@ export function getCatalog(): GameEntry[] {
 }
 
 /* React 线已转换游戏注册表：每转换一款登记一个 slug，未注册的由大厅走静态页跳转 */
-export const CONVERTED_GAMES: ReadonlySet<string> = new Set(["2048", "snake"]);
+export const CONVERTED_GAMES: ReadonlySet<string> = new Set([
+  "2048",
+  "snake",
+  "color-challenge",
+  "idiom-guess",
+  "lights-out",
+  "math-24",
+  "memory-match",
+  "mini-sudoku",
+]);
