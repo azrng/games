@@ -286,6 +286,37 @@ body {
 .game-card[data-slug="plane-battle"] .game-card-banner { background: linear-gradient(135deg, #e0f2fe, #7dd3fc); }
 .game-card[data-slug="plane-battle"] .game-card-tag { background: #e0f2fe; color: #0c4a6e; }
 
+/* —— 后期上架十款的主题配色补齐（渐变取各款游戏自身底色系浅→中色阶，标签底色配深字色，与上方既有款风格一致） —— */
+.game-card[data-slug="balance-scale"] .game-card-banner { background: linear-gradient(135deg, #ecfdf5, #6ee7b7); }
+.game-card[data-slug="balance-scale"] .game-card-tag { background: #ecfdf5; color: #065f46; }
+
+.game-card[data-slug="clock-learning"] .game-card-banner { background: linear-gradient(135deg, #fffbeb, #fcd34d); }
+.game-card[data-slug="clock-learning"] .game-card-tag { background: #fffbeb; color: #b45309; }
+
+.game-card[data-slug="code-robot"] .game-card-banner { background: linear-gradient(135deg, #dbeafe, #60a5fa); }
+.game-card[data-slug="code-robot"] .game-card-tag { background: #dbeafe; color: #1d4ed8; }
+
+.game-card[data-slug="hanzi-parts"] .game-card-banner { background: linear-gradient(135deg, #fef6e7, #fdba74); }
+.game-card[data-slug="hanzi-parts"] .game-card-tag { background: #fef6e7; color: #9a3412; }
+
+.game-card[data-slug="memory-match"] .game-card-banner { background: linear-gradient(135deg, #e0e7ff, #818cf8); }
+.game-card[data-slug="memory-match"] .game-card-tag { background: #e0e7ff; color: #3730a3; }
+
+.game-card[data-slug="mini-sudoku"] .game-card-banner { background: linear-gradient(135deg, #ccfbf1, #2dd4bf); }
+.game-card[data-slug="mini-sudoku"] .game-card-tag { background: #ccfbf1; color: #0f766e; }
+
+.game-card[data-slug="pattern-quest"] .game-card-banner { background: linear-gradient(135deg, #fef3c7, #fbbf24); }
+.game-card[data-slug="pattern-quest"] .game-card-tag { background: #fef9c3; color: #a16207; }
+
+.game-card[data-slug="shopping-cashier"] .game-card-banner { background: linear-gradient(135deg, #ffedd5, #f97316); }
+.game-card[data-slug="shopping-cashier"] .game-card-tag { background: #fff7ed; color: #c2410c; }
+
+.game-card[data-slug="tangram"] .game-card-banner { background: linear-gradient(135deg, #fef3c7, #d97706); }
+.game-card[data-slug="tangram"] .game-card-tag { background: #fff7ed; color: #b45309; }
+
+.game-card[data-slug="water-pour"] .game-card-banner { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
+.game-card[data-slug="water-pour"] .game-card-tag { background: #e0f2fe; color: #0369a1; }
+
 /* ===== 响应式 ===== */
 
 @media (max-width: 640px) {

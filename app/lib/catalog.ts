@@ -87,6 +87,17 @@ const CARD_PALETTE: Record<string, { banner: string; tagBg: string; tagColor: st
   "idiom-guess": { banner: "linear-gradient(135deg, #ffe4e6, #fecdd3)", tagBg: "#ffe4e6", tagColor: "#881337" },
   "flappy-bird": { banner: "linear-gradient(135deg, #cffafe, #67e8f9)", tagBg: "#cffafe", tagColor: "#155e75" },
   "plane-battle": { banner: "linear-gradient(135deg, #e0f2fe, #7dd3fc)", tagBg: "#e0f2fe", tagColor: "#0c4a6e" },
+  /* —— 后期上架十款的主题配色补齐（2026-12-04，与静态线 custom.css 同步，渐变取各款游戏自身底色系） —— */
+  "balance-scale": { banner: "linear-gradient(135deg, #ecfdf5, #6ee7b7)", tagBg: "#ecfdf5", tagColor: "#065f46" },
+  "clock-learning": { banner: "linear-gradient(135deg, #fffbeb, #fcd34d)", tagBg: "#fffbeb", tagColor: "#b45309" },
+  "code-robot": { banner: "linear-gradient(135deg, #dbeafe, #60a5fa)", tagBg: "#dbeafe", tagColor: "#1d4ed8" },
+  "hanzi-parts": { banner: "linear-gradient(135deg, #fef6e7, #fdba74)", tagBg: "#fef6e7", tagColor: "#9a3412" },
+  "memory-match": { banner: "linear-gradient(135deg, #e0e7ff, #818cf8)", tagBg: "#e0e7ff", tagColor: "#3730a3" },
+  "mini-sudoku": { banner: "linear-gradient(135deg, #ccfbf1, #2dd4bf)", tagBg: "#ccfbf1", tagColor: "#0f766e" },
+  "pattern-quest": { banner: "linear-gradient(135deg, #fef3c7, #fbbf24)", tagBg: "#fef9c3", tagColor: "#a16207" },
+  "shopping-cashier": { banner: "linear-gradient(135deg, #ffedd5, #f97316)", tagBg: "#fff7ed", tagColor: "#c2410c" },
+  tangram: { banner: "linear-gradient(135deg, #fef3c7, #d97706)", tagBg: "#fff7ed", tagColor: "#b45309" },
+  "water-pour": { banner: "linear-gradient(135deg, #e0f2fe, #38bdf8)", tagBg: "#e0f2fe", tagColor: "#0369a1" },
 };
 
 const DEFAULT_META = { icon: "🎮", tag: "游戏" };
