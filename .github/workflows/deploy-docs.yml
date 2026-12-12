@@ -27,7 +27,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
-          enablement: '{"build_type": "workflow"}'
+          enablement: true
 
       - name: Add .nojekyll
         run: |
