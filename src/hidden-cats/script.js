@@ -1918,7 +1918,6 @@
         function handleTap(sx, sy) {
             cancelHintView();
             const { x, y } = screenToCanvas(sx, sy);
-            if (x < 0 || x >= state.size || y < 0 || y >= state.size) return;
             state.steps++;
 
             /* 检查是否命中猫咪 */

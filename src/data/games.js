@@ -128,24 +128,6 @@
             meta: { age: "adult", device: "all" }
         },
         {
-            slug: "shanghai-estate",
-            title: "沪上置业记",
-            path: "src/shanghai-estate/index.html",
-            icon: "src/img/game.svg",
-            desc: "掷骰逛上海，买下街区，把石库门升成摩天楼。和 1～3 位电脑对手比拼 20 轮总资产。",
-            readme: null,
-            meta: { age: "all", device: "all" }
-        },
-        {
-            slug: "word-duel",
-            title: "单词对决",
-            path: "src/word-duel/index.html",
-            icon: "src/img/game.svg",
-            desc: "选守护者或怪兽，答对单词放大招！双人键盘、人机对战和 50 关挑战，支持自建词表。",
-            readme: null,
-            meta: { age: "all", device: "desktop" }
-        },
-        {
             slug: "math-hero",
             title: "数学小勇士",
             path: "src/math-hero/index.html",
