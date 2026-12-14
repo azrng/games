@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <title>黄浦江上的白渡轮与两岸天际线</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#85d5c6"/><stop offset=".43" stop-color="#f8eaba"/><stop offset="1" stop-color="#f99360"/>
+    </linearGradient>
+    <linearGradient id="river" x2=".32" y2="1">
+      <stop stop-color="#8fc6ae"/><stop offset=".48" stop-color="#288d87"/><stop offset="1" stop-color="#125756"/>
+    </linearGradient>
+    <pattern id="glass" width="9" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 1h9" stroke="#96cfbd" stroke-width="3"/>
+    </pattern>
+    <pattern id="windows" width="13" height="17" patternUnits="userSpaceOnUse">
+      <path fill="#235054" d="M3 3h6v11H3z"/><path stroke="#fbac56" d="M5 6v6"/>
+    </pattern>
+    <pattern id="portholes" width="15" height="16" patternUnits="userSpaceOnUse">
+      <rect width="10" height="11" x="2" y="2" rx="2" fill="#134748"/>
+    </pattern>
+    <pattern id="waves" width="144" height="38" patternUnits="userSpaceOnUse">
+      <path d="M-10 4h47m7 0h14m22 13h44m-76 9h16m-40 3h12m65 5h40" stroke="#a9e4cb" stroke-width="2.5" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#84421c" opacity=".26"/>
+    </pattern>
+    <g id="cloud" fill="#fff6d7">
+      <path d="M0 28q9-16 39-12C49-3 84-7 98 13q30-7 43 11l45 4zM25 34h92l-25 4H10z"/>
+    </g>
+    <g id="bird" stroke="#195451" stroke-width="3" stroke-linecap="round">
+      <path d="M0 0q9-1 14 7Q17-1 30-5"/>
+    </g>
+    <g id="pearl">
+      <circle r="37" fill="#f4c478" stroke="#174852" stroke-width="4"/>
+      <circle r="33" fill="#c44638"/>
+      <path d="M-24-23Q2-39 18-13L-24 9q-8-15 0-32" fill="#ff8860"/>
+      <path d="M-31 13q37 6 61-18Q29 26 0 32q-21 0-31-19" fill="#923842"/>
+      <path d="M-36 1q36 9 72-3" stroke="#f7df9d" stroke-width="6"/>
+      <path d="M-35 3q36 9 70-3" stroke="#164954" stroke-dasharray="4 2" stroke-width="4"/>
+      <path d="M-24-13q6-12 18-14" stroke="#ffdea1" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="tree">
+      <path d="M-3 0v-30h6V0" fill="#603726"/>
+      <path d="M-7-15Q-30-16-22-35q-3-11 10-15 8-23 25-4 13 1 10 15 14 11-1 23z" fill="#18544a"/>
+      <path d="M-22-34q-4-12 10-16 7-21 24-5l-4 11-11-1-3 11z" fill="#72954d"/>
+    </g>
+    <g id="launch">
+      <path d="M-35 64h224l-32 7H6z" fill="#154749"/>
+      <path d="M34 31v-17h22V0h19v17h26v14" fill="#f2a450" stroke="#133e43" stroke-width="4"/>
+      <path d="M-6 48V27h20V14h96l12 17h15v18" fill="#fff5ce" stroke="#18494a" stroke-width="3"/>
+      <path fill="url(#portholes)" d="M0 33h129v12H0z"/>
+      <path fill="#194650" d="M19 18h86l4 8H19zM-18 45l110 1 75-9-22 27H-6z"/>
+      <path fill="#e35832" d="M-12 56l115 1 55-9-12 13-150 3z"/>
+      <path d="M87 13v-29l21 6-21 6" fill="#d23d28" stroke="#74392e" stroke-width="2"/>
+      <path d="M6 65h-64l42-6-23-5 28 4zm126 0 31-11-6 5 44-1-24 6" fill="#fff3c9"/>
+      <circle cx="26" cy="47" r="6" stroke="#f9b558" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v440H0z"/>
+  <circle cx="277" cy="295" r="105" fill="#ffdf8a"/>
+  <circle cx="277" cy="295" r="94" fill="#ffac5e"/>
+  <path stroke="#ffdb8c" stroke-width="4" d="M184 266h186m-190 16h194m-200 20h206m-210 18h210"/>
+  <g opacity=".92">
+    <use href="#cloud" x="-58" y="121"/><use href="#cloud" transform="translate(469 52) scale(1.2)"/>
+    <use href="#cloud" x="336" y="220"/><use href="#cloud" transform="translate(111 253) scale(.75)"/>
+    <use href="#cloud" transform="translate(182 174) scale(.48)"/>
+    <use href="#bird" x="75" y="194"/><use href="#bird" transform="translate(45 210) scale(.7)"/>
+    <use href="#bird" x="289" y="223"/><use href="#bird" transform="translate(331 193) scale(.7)"/>
+    <use href="#bird" transform="translate(550 158) scale(.66)"/>
+  </g>
+  <!-- 陆家嘴的层叠剪影、玻璃幕墙和东方明珠 -->
+  <path fill="#d3885a" d="M0 377V252h58v45h59v-22h31v62h17v-39h30v45h13v-31h30v-17h17v49h48v-73h24v59h56v-37h31v-88h35v66h64v-58h31v78h56v114H0z"/>
+  <path fill="#5b9585" d="M108 412V343h86v-19h34v21h33v-42h9v-22h7v22h10v53h11v-26h19v-32h27v39h47v-36h57v-29h17v35h43v-24h52v-37h40v163z"/>
+  <path fill="#28656a" d="M286 416v-61h47v-32h26v45h38v-92h35v94h28v-42h140v86z"/>
+  <path fill="#23505c" d="M463 379l12-234 35-10 31 244z"/>
+  <path fill="#76b6a7" d="M465 368l11-220 13-4 13 224z"/>
+  <path fill="url(#glass)" d="M494 150l13-6 27 228h-27z"/>
+  <path fill="#f6d496" d="M481 157l23-7-1 21-21 7z"/>
+  <path fill="#21515d" d="M514 392q12-119 24-205l39-13q-20 64 11 218z"/>
+  <path fill="#8ebdb0" d="M541 190l32-11q-35 62-41 196h-12z"/>
+  <path fill="url(#glass)" d="M566 209q0 110 17 167h-39q-4-93 22-167"/>
+  <path fill="#103f48" d="M407 392V269h10v-23h6v-22h8v-21h5v-36h4v36h6v21h6v22h8v23h9v122z"/>
+  <path fill="url(#glass)" d="M411 382V273h9v-23h8v-22h7v-19h6v173z"/>
+  <path stroke="#ffcf7b" stroke-width="3" d="M419 271v110m10-136v129"/>
+  <g transform="translate(375 0)">
+    <path d="M0 125v77" stroke="#16434c" stroke-width="4"/>
+    <path d="M0 135v50" stroke="#e75234" stroke-width="6"/>
+    <path fill="#17444e" d="M-4 158h8l6 68 8 113 49 55H44L7 355v45H-9v-39l-34 39h-25l51-61z"/>
+    <path stroke="#ffe195" stroke-width="5" d="M-4 172l-10 171-42 54M3 171l10 169 42 54M0 198v194"/>
+    <use href="#pearl" transform="translate(0 162) scale(.27)"/>
+    <use href="#pearl" transform="translate(0 218) scale(.72)"/>
+    <use href="#pearl" transform="translate(0 321) scale(1.08)"/>
+  </g>
+  <path fill="#164a49" d="M169 417v-45h60v-21h47v21h46v6h77v-21h27v23h174v35z"/>
+  <path stroke="#f4b560" stroke-width="7" stroke-dasharray="4 6" d="M218 385h382m-377 12h377"/>
+  <path fill="url(#river)" d="M0 408h600v192H0z"/>
+  <path d="M600 407H187v7h413" fill="#ffc781"/>
+  <path d="M228 416h117l-44 5 42 5-60 5 53 9-49 4 30 8-22 9-36-1-10-39z" fill="#ffda8b"/>
+  <path d="M422 416h128l-12 8 29 5-66 6 12 8-53 4-17 11-44-5 33-26z" fill="#196a69"/>
+  <path fill="url(#waves)" d="M0 422h600v178H0z"/>
+  <!-- 浦西钟楼、拱廊与沿江步道 -->
+  <path fill="#123e42" d="M0 450V230h34v64h95v32h22v-20h48v29h24v29h40v77z"/>
+  <path fill="#ebb36e" d="M0 431V290h41v41h105v-19h44v30h27v26h40v61z"/>
+  <path fill="#2f7066" d="M140 320l12-31h9l6-21 8 21h7l16 31z"/>
+  <path fill="#143f45" d="M144 321l14-26h4l5-24v49z"/>
+  <path fill="url(#windows)" d="M0 302h34v119H0zm146 25h43v99h-43zm44 23h20v68h-20zm30 27h33v45h-33z"/>
+  <path fill="#934833" d="M45 430V274h14v-45h8v-25h46v25h9v45h18v155z"/>
+  <path fill="#ffce88" d="M45 430V276h15v-47h6v-24h35v24h7v48h13v153z"/>
+  <path fill="#194850" d="M55 230l17-30v-10h11v-16h5v16h11v10l22 30zM54 269h71v8H54zM34 289h110v8H34z"/>
+  <path fill="#5d9580" d="M61 225l16-22h11l10 22z"/>
+  <circle cx="82" cy="250" r="16" fill="#fff3cb" stroke="#164949" stroke-width="4"/>
+  <path d="M82 238v12l8 5" stroke="#164949" stroke-width="3"/>
+  <path fill="url(#windows)" d="M50 302h65v95H50zM121 301h15v107h-15z"/>
+  <path stroke="#ffdf9d" stroke-width="4" d="M47 332h73m-73 33h73m27 3h72m2 28h36"/>
+  <path fill="#144747" d="M0 404l192 13 84 6v20L0 487z"/>
+  <use href="#tree" x="15" y="426"/><use href="#tree" x="66" y="433"/><use href="#tree" x="114" y="426"/>
+  <use href="#tree" transform="translate(159 428) scale(.84)"/><use href="#tree" transform="translate(194 427) scale(.7)"/>
+  <use href="#tree" transform="translate(227 426) scale(.61)"/><use href="#tree" transform="translate(256 427) scale(.48)"/>
+  <path d="M0 440l277-12L0 470z" fill="#f5c979"/>
+  <path d="M0 465l278-29" stroke="#a2412e" stroke-width="5"/>
+  <use href="#launch" transform="translate(502 450) scale(.52)"/>
+  <g class="ferry"><use href="#launch" transform="translate(211 464) scale(1.19)"/></g>
+  <path fill="url(#dots)" d="M0 0h600v600H0z"/>
+  <path stroke="#ffe9a3" stroke-width="2" d="M12 45l33-33h510l33 33v510l-33 33H45l-33-33z"/>
+  <path stroke="#ffe9a3" stroke-width="4" d="M9 85V9h76m430 0h76v76m0 430v76h-76m-430 0H9v-76"/>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .ferry { animation: sail 18s ease-in-out infinite alternate }
+      @keyframes sail { from { transform: translate(-65px, 3px) } to { transform: translate(70px,-3px) } }
+    }
+  </style>
+</svg>
